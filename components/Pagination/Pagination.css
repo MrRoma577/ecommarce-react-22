@@ -1,0 +1,50 @@
+/* ============================================================
+   Pagination
+   ============================================================ */
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 2rem;
+}
+
+.pagination__btn {
+  min-width: 38px;
+  height: 38px;
+  padding: 0 0.7rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--fc-text);
+  background: var(--fc-card-bg);
+  border: 1px solid var(--fc-border);
+  border-radius: var(--fc-radius-sm);
+  cursor: pointer;
+  transition: background var(--fc-transition), border-color var(--fc-transition),
+    color var(--fc-transition);
+}
+
+.pagination__btn:hover:not(:disabled):not(.pagination__btn--active) {
+  background: var(--fc-primary-light);
+  border-color: var(--fc-primary);
+}
+
+.pagination__btn--active {
+  color: #fff;
+  background: var(--fc-primary);
+  border-color: var(--fc-primary);
+  cursor: default;
+}
+
+.pagination__btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pagination__dots {
+  padding: 0 0.3rem;
+  color: var(--fc-text-muted);
+}

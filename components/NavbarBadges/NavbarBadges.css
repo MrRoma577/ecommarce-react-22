@@ -1,0 +1,50 @@
+/* ============================================================
+   Navbar cart / wishlist badges
+   ============================================================ */
+
+.navbar-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--fc-bg);
+  border: 1px solid var(--fc-border);
+  text-decoration: none;
+  transition: background var(--fc-transition), border-color var(--fc-transition);
+}
+
+.navbar-badge:hover {
+  background: var(--fc-primary-light);
+  border-color: var(--fc-primary);
+  text-decoration: none;
+}
+
+.navbar-badge__icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.navbar-badge__count {
+  position: absolute;
+  top: -4px;
+  inset-inline-end: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--fc-primary);
+  border-radius: 999px;
+  border: 2px solid var(--fc-card-bg);
+}
+
+.navbar-badge__count--danger {
+  background: var(--fc-danger);
+}

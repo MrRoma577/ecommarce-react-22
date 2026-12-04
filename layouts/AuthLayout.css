@@ -1,0 +1,27 @@
+/* ============================================================
+   AuthLayout — shared shell for Login & Register
+   ============================================================ */
+
+.auth-layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  background: var(--fc-bg);
+}
+
+.auth-layout__card {
+  width: 100%;
+  max-width: 440px;
+  padding: 2rem;
+  background: var(--fc-card-bg);
+  border-radius: var(--fc-radius);
+  box-shadow: var(--fc-shadow);
+}
+
+@media (max-width: 480px) {
+  .auth-layout__card {
+    padding: 1.25rem;
+  }
+}

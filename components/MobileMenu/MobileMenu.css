@@ -1,0 +1,223 @@
+/* ============================================================
+   MobileMenu — responsive slide-in drawer
+   ============================================================ */
+
+/* ---------- Backdrop ---------- */
+.mobile-menu__backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+  z-index: 100;
+}
+
+.mobile-menu__backdrop.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ---------- Drawer ---------- */
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  inset-inline-end: 0;
+  width: min(320px, 85vw);
+  height: 100vh;
+  height: 100dvh;
+  background: var(--fc-card-bg);
+  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  z-index: 101;
+  transform: translateX(110%);
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* RTL — flip the slide direction */
+[dir="rtl"] .mobile-menu {
+  transform: translateX(-110%);
+}
+
+.mobile-menu.open,
+[dir="rtl"] .mobile-menu.open {
+  transform: translateX(0);
+}
+
+/* ---------- Close button ---------- */
+.mobile-menu__close {
+  position: absolute;
+  top: 0.75rem;
+  inset-inline-end: 0.75rem;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--fc-text-muted);
+  background: var(--fc-card-bg);
+  border: 1px solid var(--fc-border);
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 2;
+  transition: background var(--fc-transition), color var(--fc-transition),
+    border-color var(--fc-transition);
+}
+
+.mobile-menu__close:hover {
+  background: var(--fc-danger-light);
+  color: var(--fc-danger);
+  border-color: var(--fc-danger);
+}
+
+/* ---------- User card ---------- */
+.mobile-menu__user {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.5rem 1rem 1.25rem;
+  background: linear-gradient(135deg, var(--fc-primary-light), #d1fad1);
+  border-bottom: 1px solid var(--fc-border);
+  position: relative;
+}
+
+.mobile-menu__avatar {
+  width: 46px;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--fc-primary);
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(10, 173, 10, 0.3);
+}
+
+.mobile-menu__user-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.mobile-menu__user-name {
+  margin: 0;
+  font-weight: 700;
+  color: var(--fc-text);
+  font-size: 0.95rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mobile-menu__user-email {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--fc-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Nav links ---------- */
+.mobile-menu__nav {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 0;
+  flex: 1;
+}
+
+.mobile-menu__link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem 1.1rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--fc-text);
+  text-decoration: none;
+  border-inline-start: 3px solid transparent;
+  transition: background var(--fc-transition), color var(--fc-transition),
+    border-color var(--fc-transition);
+}
+
+.mobile-menu__link:hover {
+  background: var(--fc-bg);
+  color: var(--fc-primary-dark);
+  text-decoration: none;
+}
+
+.mobile-menu__link--active {
+  background: var(--fc-primary-light);
+  color: var(--fc-primary-dark);
+  border-inline-start-color: var(--fc-primary);
+}
+
+.mobile-menu__link-icon {
+  font-size: 1.05rem;
+  flex-shrink: 0;
+  width: 22px;
+  text-align: center;
+}
+
+.mobile-menu__link-label {
+  flex: 1;
+}
+
+.mobile-menu__badge {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--fc-primary);
+  border-radius: 999px;
+}
+
+/* ---------- Footer ---------- */
+.mobile-menu__footer {
+  padding: 1rem;
+  border-top: 1px solid var(--fc-border);
+  background: var(--fc-bg);
+  margin-top: auto;
+}
+
+.mobile-menu__logout {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--fc-danger);
+  border: none;
+  border-radius: var(--fc-radius-sm);
+  cursor: pointer;
+  transition: background var(--fc-transition), transform var(--fc-transition);
+}
+
+.mobile-menu__logout:hover {
+  background: #c62828;
+  transform: translateY(-1px);
+}
+
+/* ---------- Small phones ---------- */
+@media (max-width: 380px) {
+  .mobile-menu {
+    width: min(280px, 88vw);
+  }
+  .mobile-menu__link {
+    padding: 0.7rem 0.9rem;
+    font-size: 0.88rem;
+  }
+}

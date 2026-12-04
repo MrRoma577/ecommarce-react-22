@@ -1,0 +1,42 @@
+/* ============================================================
+   CategoryCard
+   ============================================================ */
+
+.category-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: inherit;
+  transition: transform var(--fc-transition);
+}
+
+.category-card:hover {
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.category-card__media {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #f3f4f6;
+  box-shadow: var(--fc-shadow);
+  border: 3px solid var(--fc-card-bg);
+}
+
+.category-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.category-card__name {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--fc-text);
+  text-align: center;
+}

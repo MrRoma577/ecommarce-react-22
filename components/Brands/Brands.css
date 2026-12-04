@@ -1,0 +1,32 @@
+/* ============================================================
+   Brands page
+   ============================================================ */
+
+.brands-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+.brands-page__head {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.brands-page__head h1 {
+  margin: 0 0 0.4rem;
+  font-size: 1.75rem;
+}
+
+.brands-page__head p {
+  margin: 0;
+  color: var(--fc-text-muted);
+  font-size: 0.95rem;
+}
+
+.brands-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 1rem;
+}

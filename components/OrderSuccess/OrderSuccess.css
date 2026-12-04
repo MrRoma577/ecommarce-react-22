@@ -1,0 +1,89 @@
+/* ============================================================
+   Order Success / Cancel page
+   ============================================================ */
+
+.order-success-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 60vh;
+  padding: 2rem 1rem;
+}
+
+.order-success-card {
+  width: 100%;
+  max-width: 520px;
+  padding: 2.5rem 2rem;
+  background: var(--fc-card-bg);
+  border-radius: var(--fc-radius);
+  box-shadow: var(--fc-shadow);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.order-success-icon {
+  width: 72px;
+  height: 72px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.order-success-icon--success {
+  background: var(--fc-primary-light);
+  color: var(--fc-primary-dark);
+}
+
+.order-success-icon--cancel {
+  background: var(--fc-danger-light);
+  color: var(--fc-danger);
+}
+
+.order-success-icon--neutral {
+  background: #f3f4f6;
+  color: var(--fc-text-muted);
+}
+
+.order-success-card h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  color: var(--fc-text);
+}
+
+.order-success-card p {
+  margin: 0;
+  color: var(--fc-text);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.order-success-note {
+  color: var(--fc-text-muted) !important;
+  font-size: 0.85rem !important;
+  margin-bottom: 0.5rem !important;
+}
+
+.order-success-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 480px) {
+  .order-success-card {
+    padding: 1.75rem 1.25rem;
+  }
+  .order-success-card h1 {
+    font-size: 1.35rem;
+  }
+}

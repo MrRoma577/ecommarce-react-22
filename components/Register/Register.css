@@ -1,0 +1,92 @@
+/* ============================================================
+   Register Form (inside AuthLayout card)
+   ============================================================ */
+
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.register-form h2 {
+  text-align: center;
+  margin-bottom: 0.5rem;
+  color: var(--fc-primary-dark);
+}
+
+.register-form input {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--fc-text);
+  background: #fff;
+  border: 1px solid var(--fc-border);
+  border-radius: var(--fc-radius-sm);
+  transition: border-color var(--fc-transition), box-shadow var(--fc-transition);
+}
+
+.register-form input::placeholder {
+  color: var(--fc-text-muted);
+}
+
+.register-form input:focus {
+  outline: none;
+  border-color: var(--fc-primary);
+  box-shadow: 0 0 0 3px var(--fc-primary-light);
+}
+
+.register-form .field-error {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--fc-danger);
+}
+
+.register-form .api-error {
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.9rem;
+  color: var(--fc-danger);
+  background: var(--fc-danger-light);
+  border: 1px solid var(--fc-danger);
+  border-radius: var(--fc-radius-sm);
+  text-align: center;
+}
+
+.register-form button[type="submit"] {
+  margin-top: 0.5rem;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: inherit;
+  color: #fff;
+  background: var(--fc-primary);
+  border: none;
+  border-radius: var(--fc-radius-sm);
+  cursor: pointer;
+  transition: background var(--fc-transition), transform var(--fc-transition);
+}
+
+.register-form button[type="submit"]:hover:not(:disabled) {
+  background: var(--fc-primary-dark);
+  transform: translateY(-1px);
+}
+
+.register-form button[type="submit"]:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+.register-form .login-link {
+  text-align: center;
+  color: var(--fc-text-muted);
+  font-size: 0.9rem;
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 480px) {
+  .register-form h2 {
+    font-size: 1.25rem;
+  }
+}
